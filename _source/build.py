@@ -29,8 +29,33 @@ ICONS = {
  "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  "pin": '<path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
  "broom": '<path d="M14 3l-4 9"/><path d="M6 12h10l2 9H4l2-9z"/>',
+ "light": '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',
  "wa": '<path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1l-4 1z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2L9 9z"/>',
 }
+def asset(p):
+    return ("/" if MODE == "prod" else "") + p
+
+GBY = {g[0]: g for g in GALLERY}
+def photo(g, cls="ph-card", lb=True):
+    slug, _, cap, alt, cat, _s = g
+    return (f'<figure class="{cls}" data-cat="{cat}"><a href="{asset("images/"+slug+".jpg")}" class="lb" data-cap="{html.escape(cap)}">'
+            f'<img src="{asset("images/"+slug+"-sm.jpg")}" srcset="{asset("images/"+slug+"-sm.jpg")} 640w, {asset("images/"+slug+".jpg")} 1400w" '
+            f'sizes="(max-width:600px) 100vw, 33vw" alt="{html.escape(alt)}" loading="lazy" decoding="async"></a>'
+            f'<figcaption>{cap}</figcaption></figure>')
+
+def photo_grid(items):
+    return '<div class="pgrid">' + "".join(photo(g) for g in items) + '</div>'
+
+LIGHTBOX = """<div id="lbx" class="lbx" hidden><button class="lbx-x" aria-label="Close">&times;</button><button class="lbx-p" aria-label="Previous">&#8249;</button><figure><img alt=""><figcaption></figcaption></figure><button class="lbx-n" aria-label="Next">&#8250;</button></div>
+<script>(function(){var L=document.getElementById('lbx');if(!L)return;var I=L.querySelector('img'),C=L.querySelector('figcaption'),A=[],i=0;
+function vis(){return Array.prototype.filter.call(document.querySelectorAll('a.lb'),function(a){return a.offsetParent!==null});}
+function show(){var a=A[i];I.src=a.href;I.alt=a.querySelector('img').alt;C.textContent=a.dataset.cap;}
+document.addEventListener('click',function(e){var a=e.target.closest('a.lb');if(!a)return;e.preventDefault();A=vis();i=A.indexOf(a);show();L.hidden=false;});
+function mv(d){i=(i+d+A.length)%A.length;show();}
+L.querySelector('.lbx-x').onclick=function(){L.hidden=true};L.querySelector('.lbx-p').onclick=function(){mv(-1)};L.querySelector('.lbx-n').onclick=function(){mv(1)};
+L.addEventListener('click',function(e){if(e.target===L)L.hidden=true});
+document.addEventListener('keydown',function(e){if(L.hidden)return;if(e.key==='Escape')L.hidden=true;if(e.key==='ArrowLeft')mv(-1);if(e.key==='ArrowRight')mv(1);});})();</script>"""
+
 def icon(n, cls="ic"):
     return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>'
 
@@ -54,7 +79,7 @@ def business_schema():
           {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00"}],
       "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Plastering and rendering services",
           "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": canon(s["slug"])}} for s in SERVICES]},
-      "knowsAbout": ["Plastering", "Skimming", "Rendering", "Monocouche render", "Silicone render", "K Rend", "Damp proofing", "Lime plaster", "Dry lining", "Coving"],
+      "knowsAbout": ["LED feature ceilings", "Tray ceilings", "Plastering", "Skimming", "Rendering", "Monocouche render", "Silicone render", "K Rend", "Damp proofing", "Lime plaster", "Dry lining", "Coving"],
     }
 
 def crumbs(items):
@@ -139,12 +164,13 @@ def footer():
 <p class="nap"><strong>{BRAND}</strong><br>{STREET}, {TOWN}<br>{COUNTY}<br><a href="tel:{TEL}">{PHONE}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><h3>Services</h3><ul>{svc}</ul></div>
 <div><h3>Areas we cover</h3><ul>{ar}<li><a href="{link('areas')}">All areas</a></li></ul></div>
-<div><h3>Company</h3><ul><li><a href="{link('about')}">About us</a></li><li><a href="{link('gallery')}">Before &amp; after gallery</a></li><li><a href="{link('contact')}">Free quote</a></li><li><a href="{link('privacy')}">Privacy</a></li></ul>
+<div><h3>Company</h3><ul><li><a href="{link('about')}">About us</a></li><li><a href="{link('gallery')}">Gallery</a></li><li><a href="{link('contact')}">Free quote</a></li><li><a href="{link('privacy')}">Privacy</a></li></ul>
 <h3>Opening hours</h3><p>Mon to Fri 8am to 5:30pm<br>Saturday 8am to 1pm</p></div>
 </div>
 <div class="wrap legal">&copy; <span id="yr">2026</span> {BRAND}. Phil Clarke trading as PD Clarke. All rights reserved.</div>
 </footer>
 <div class="mobile-bar"><a href="tel:{TEL}">{icon("phone","ic sm")} Call Phil</a><a href="https://wa.me/{WA}">{icon("wa","ic sm")} WhatsApp</a><a href="{link('contact')}">{icon("mail","ic sm")} Quote</a></div>
+{LIGHTBOX}
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body></html>'''
 
@@ -192,11 +218,11 @@ home_faqs = [
  ("How soon can you start?", "It depends on the time of year, but we always give you an honest start date when we quote. Call Phil on 07747 841811 to check availability."),
 ]
 areas_inline = ", ".join(f'<a href="{link(a["slug"])}">{a["town"]}</a>' for a in AREAS)
-home = f'''<section class="hero"><div class="wrap hero-in">
+home = f'''<section class="hero photo" style="--bg:url('{asset("images/led-tray-ceiling-living-room.jpg")}')"><div class="wrap hero-in">
 <div class="hero-copy">
 <p class="eyebrow">{icon("pin","ic sm")} Angmering &middot; Rustington &middot; Worthing &middot; Littlehampton</p>
 <h1>Plasterers in Angmering &amp; West Sussex</h1>
-<p class="lead">Plastering, rendering, monocouche and damp proofing by a family firm with <strong>40 years' experience</strong>. Local, reliable, fully insured and proud of every finish.</p>
+<p class="lead">Plastering, rendering, monocouche, damp proofing and <strong>LED feature ceilings</strong> by a family firm with <strong>40 years' experience</strong>. Local, reliable, fully insured and proud of every finish.</p>
 <div class="hero-btns"><a class="btn btn-primary" href="tel:{TEL}">{icon("phone","ic sm")} Call {PHONE}</a><a class="btn btn-outline" href="{link('contact')}">Get a free quote</a></div>
 <ul class="ticks">{"".join(f'<li>{icon("check","ic sm")} {t}</li>' for t in ["Free, fixed written quotes","Speak directly to Phil","Clean, tidy and on time"])}</ul>
 </div>
@@ -213,6 +239,16 @@ home = f'''<section class="hero"><div class="wrap hero-in">
 <p>Everything from a single ceiling repair to rendering a whole house. One firm, one point of contact, one standard of finish.</p></div>
 {svc_cards()}
 </div></section>
+<section class="sec feature-band"><div class="wrap split">
+<div>
+<p class="eyebrow">Our speciality</p>
+<h2>Feature ceilings with hidden LED lighting</h2>
+<p>Tray ceilings, coffer ceilings and lighting recesses that bathe a room in soft light. LED light shows every flaw, so these ceilings need a plasterer who works to a perfect finish. That is exactly what we do.</p>
+<ul class="list">{"".join(f'<li>{icon("check","ic sm")} {t}</li>' for t in ["Living rooms, kitchens and extensions","Bathrooms in moisture resistant board","Loft conversions and sloping ceilings"])}</ul>
+<a class="btn btn-primary" href="{link('feature-ceilings')}">See feature ceilings</a>
+</div>
+<div class="feature-pics">{photo(GBY["led-tray-ceiling-bay-window"],"ph-card big")}{photo(GBY["led-coffer-ceiling-bathroom"],"ph-card")}{photo(GBY["led-lighting-loft-bedroom"],"ph-card")}</div>
+</div></section>
 <section class="sec alt"><div class="wrap split">
 <div>
 <p class="eyebrow">Why choose PD Clarke</p>
@@ -224,7 +260,7 @@ home = f'''<section class="hero"><div class="wrap hero-in">
 </div>
 <div class="stat-panel">
 <div class="stat"><b>40+</b><span>years in the trade</span></div>
-<div class="stat"><b>7</b><span>specialist services</span></div>
+<div class="stat"><b>LED</b><span>feature ceiling specialists</span></div>
 <div class="stat"><b>100%</b><span>family run</span></div>
 <div class="stat"><b>Free</b><span>quotes and advice</span></div>
 </div>
@@ -239,8 +275,8 @@ home = f'''<section class="hero"><div class="wrap hero-in">
 </ol>
 </div></section>
 <section class="sec alt"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Our work</p><h2>Before and after</h2><p>A selection of recent plastering and rendering jobs around West Sussex.</p></div>
-{gallery_slots(3)}
+<div class="sec-head"><p class="eyebrow">Our work</p><h2>Recent projects</h2><p>A selection of recent plastering, rendering and feature ceiling work.</p></div>
+{photo_grid([GBY[k] for k in ["rear-extension-plastered","rendered-parapet-wall","open-plan-replaster","new-build-open-plan","loft-room-skimmed","hallway-skimmed"]])}
 <p class="center"><a class="btn btn-outline" href="{link('gallery')}">View the full gallery</a></p>
 </div></section>
 <section class="sec"><div class="wrap narrow">
@@ -253,7 +289,7 @@ home = f'''<section class="hero"><div class="wrap hero-in">
 {cta_band()}
 '''
 page("index", "Plasterers Angmering | Plastering, Rendering & Damp Proofing West Sussex | PD Clarke",
-     "PD Clarke, family plasterers in Angmering with 40 years' experience. Plastering, rendering, monocouche and damp proofing across Worthing, Rustington and West Sussex. Free quotes.",
+     "PD Clarke, family plasterers in Angmering with 40 years' experience. Plastering, rendering, monocouche, damp proofing and LED feature ceilings across Worthing, Rustington and West Sussex. Free quotes.",
      "", [business_schema(), faq_schema(home_faqs), {"@context":"https://schema.org","@type":"WebSite","name":BRAND,"url":SITE+"/"}], home, "home")
 
 # ---------------- SERVICES HUB ----------------
@@ -272,6 +308,8 @@ for s in SERVICES:
     service_schema = {"@context":"https://schema.org","@type":"Service","name":s["name"],"serviceType":s["name"],
         "description":s["meta"],"url":canon(s["slug"]),"provider":{"@id":BIZ_ID},
         "areaServed":[{"@type":"Place","name":f"{n}, West Sussex"} for n in AREA_NAMES]}
+    pics = [g for g in GALLERY if s["slug"] in g[5]][:6]
+    work_html = (f'<section class="sec alt"><div class="wrap"><div class="sec-head"><h2>Recent {s["name"].lower()} work</h2></div>{photo_grid(pics)}<p class="center"><a class="btn btn-outline" href="{link("gallery")}">View the full gallery</a></p></div></section>') if pics else ""
     area_links = "".join(f'<li><a href="{link(a["slug"])}">{s["nav"]} in {a["town"]}</a></li>' for a in AREAS)
     body = f'''{breadcrumb_html(bc)}
 <section class="page-hero"><div class="wrap"><p class="eyebrow">{icon(s["icon"],"ic sm")} {s["name"]}</p><h1>{s["h1"]}</h1><p class="lead">{s["lead"]}</p>
@@ -288,7 +326,7 @@ for s in SERVICES:
 <div class="side-card"><h3>Other services</h3><ul class="plain">{"".join(f'<li><a href="{link(o["slug"])}">{o["name"]}</a></li>' for o in SERVICES if o["slug"]!=s["slug"])}</ul></div>
 </aside>
 </div></section>
-<section class="sec alt"><div class="wrap"><div class="sec-head"><h2>Recent {s["name"].lower()} work</h2></div>{gallery_slots(3)}</div></section>
+{work_html}
 {faq_html(s["faqs"])}
 <section class="sec"><div class="wrap narrow"><h2>{s["name"]} across West Sussex</h2><p>Based in Angmering, we provide {s["name"].lower()} throughout the local area, including:</p><ul class="cols">{area_links}</ul></div></section>
 {cta_band(f"Looking for {s['name'].lower()} in West Sussex?")}'''
@@ -338,15 +376,20 @@ for a in AREAS:
          a["slug"], [business_schema(), crumbs(bc), faq_schema(afaqs)], body, "areas")
 
 # ---------------- GALLERY ----------------
+cats = []
+for g in GALLERY:
+    if g[4] not in cats: cats.append(g[4])
+filt = '<div class="filters" role="group" aria-label="Filter photos"><button class="on" data-f="all">All work</button>' + "".join(f'<button data-f="{c}">{c}</button>' for c in cats) + '</div>'
 gal = f'''{breadcrumb_html([("Home",""),("Gallery","gallery")])}
-<section class="page-hero"><div class="wrap"><h1>Before and After Gallery</h1><p class="lead">Plastering, rendering and damp proofing jobs from around Angmering, Worthing, Littlehampton and West Sussex.</p></div></section>
+<section class="page-hero"><div class="wrap"><h1>Our Work</h1><p class="lead">Feature ceilings, plastering, rendering and dry lining by PD Clarke. Tap any photo to see it larger.</p></div></section>
 <section class="sec"><div class="wrap">
-<!-- GALLERY: replace each .ph block with <img src="images/name-before.jpg" alt="Description, Town" loading="lazy" width="800" height="600"> -->
-{gallery_slots(9)}
+{filt}
+{photo_grid(GALLERY)}
+<script>document.querySelectorAll('.filters button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('.pgrid figure').forEach(function(fg){{fg.style.display=(f==='all'||fg.dataset.cat===f)?'':'none'}});}}}});</script>
 </div></section>
 {cta_band("Like what you see?")}'''
-page("gallery", "Plastering & Rendering Gallery | Before and After | PD Clarke West Sussex",
-     "Before and after photos of plastering, rendering, monocouche and damp proofing work by PD Clarke in Angmering and across West Sussex.",
+page("gallery", "Gallery | LED Feature Ceilings, Plastering & Rendering | PD Clarke",
+     "Photos of LED feature ceilings, plastering, rendering and dry lining work by PD Clarke, family plasterers based in Angmering, West Sussex.",
      "gallery", [crumbs([("Home",""),("Gallery","gallery")])], gal, "gallery")
 
 # ---------------- ABOUT ----------------
@@ -360,7 +403,7 @@ about = f'''{breadcrumb_html([("Home",""),("About","about")])}
 <h2>Old buildings and new</h2>
 <p>Experience matters most on the difficult jobs. Older Sussex homes often need breathable lime plaster and careful damp diagnosis, while modern homes suit fast, crisp finishes like monocouche and silicone render. We know which is which, and we will always explain why we recommend something.</p>
 </div>
-<aside class="side"><div class="stat-panel">
+<aside class="side"><figure class="ph-card about-pic"><img src="{asset('images/phil-clarke-on-site-sm.jpg')}" alt="PD Clarke plasterer on site" loading="lazy"><figcaption>On site with PD Clarke</figcaption></figure><div class="stat-panel">
 <div class="stat"><b>40+</b><span>years' experience</span></div><div class="stat"><b>Family</b><span>run business</span></div>
 <div class="stat"><b>Fully</b><span>insured</span></div><div class="stat"><b>Local</b><span>Angmering based</span></div></div></aside>
 </div></section>
@@ -414,6 +457,7 @@ page("404", "Page not found | PD Clarke Plastering", "Page not found.", "", [],
 
 # ---------------- STATIC FILES ----------------
 [shutil.copy(x, OUT) for x in ("style.css","favicon.svg","og-image.jpg")]
+shutil.copytree("img", os.path.join(OUT, "images"), dirs_exist_ok=True)
 if MODE == "prod":
     urls = ["", "services"] + [s["slug"] for s in SERVICES] + ["areas"] + [a["slug"] for a in AREAS] + ["gallery", "about", "contact"]
     with open(f"{OUT}/sitemap.xml","w") as f:
@@ -423,5 +467,4 @@ if MODE == "prod":
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     with open(f"{OUT}/_headers","w") as f:
         f.write("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n\n/style.css\n  Cache-Control: public, max-age=604800\n/images/*\n  Cache-Control: public, max-age=2592000\n")
-    os.makedirs(f"{OUT}/images", exist_ok=True)
 print("built", OUT, len(os.listdir(OUT)))

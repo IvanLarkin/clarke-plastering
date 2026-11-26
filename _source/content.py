@@ -13,6 +13,35 @@ LAT, LNG = 50.8297, -0.4870
 
 SERVICES = [
  {
+  "slug": "feature-ceilings",
+  "name": "Feature Ceilings & LED Lighting",
+  "nav": "Feature Ceilings & LED",
+  "icon": "light",
+  "short": "Our speciality. Tray and coffer ceilings with hidden LED strips, shadow gaps and lighting recesses, finished perfectly smooth.",
+  "title": "LED Feature Ceilings & Tray Ceilings West Sussex | PD Clarke Plastering",
+  "meta": "Feature ceilings with recessed LED lighting by PD Clarke in Angmering. Tray ceilings, coffer ceilings, lighting troughs and shadow gaps across West Sussex. Free quotes.",
+  "h1": "Feature Ceilings and LED Lighting in West Sussex",
+  "lead": "A feature ceiling with soft, hidden LED light changes the feel of a whole room. It is our speciality, and it takes a plasterer who cares about straight lines and flawless finishes to get it right.",
+  "body": [
+   "Tray and coffer ceilings, lighting troughs, shadow gaps and recessed strips all depend on one thing: precision. LED light skims across the ceiling and shows up every ripple, kink and uneven edge, so there is no hiding poor work. We build the plasterboard framework, form the recess for the LED strip and skim everything to a smooth, crisp finish.",
+   "We design each ceiling around the room, whether it is a living room, a kitchen extension, a bedroom in a loft conversion or a luxury bathroom. The lighting itself is connected by a qualified electrician, and we are happy to work alongside yours or recommend one.",
+  ],
+  "includes": [
+   "Tray and coffer ceilings with hidden LED strip lighting",
+   "Perimeter lighting troughs and floating ceiling effects",
+   "Shadow gap and recessed lighting details",
+   "Bathroom feature ceilings in moisture resistant board",
+   "Loft and sloping ceiling lighting features",
+   "Bulkheads, boxing in and bespoke plaster details",
+  ],
+  "faqs": [
+   ("What is a tray or coffer ceiling?", "It is a ceiling with a raised or dropped section, built from plasterboard and skimmed. A recess around the edge hides an LED strip, so the light washes softly across the ceiling with no visible fittings."),
+   ("Do you fit the LED lighting as well?", "We build and plaster the ceiling and the recess for the LED strip. The electrical connection is made by a qualified electrician. We can work with yours or recommend one."),
+   ("Can a feature ceiling go in an existing room?", "Yes. Most feature ceilings are built below the existing ceiling, so they can be added during a renovation without major structural work."),
+   ("How long does a feature ceiling take?", "A typical living room feature ceiling takes a few days to build and skim, plus drying time before decorating. We give you a clear timeline with your quote."),
+  ],
+ },
+ {
   "slug": "plastering",
   "name": "Plastering & Skimming",
   "nav": "Plastering & Skimming",
@@ -265,3 +294,30 @@ AREAS = [
 ]
 
 ALSO = ["Climping", "Yapton", "Barnham", "Walberton", "Lancing", "Shoreham by Sea", "Findon", "Storrington", "Pulborough", "Chichester", "Highdown", "Patching", "Poling", "Clapham"]
+
+# Gallery: (file slug, upload path, caption, alt text, category, services it suits)
+U = "/mnt/user-data/uploads/"
+GALLERY = [
+ ("led-tray-ceiling-living-room", U+"fcbd8657-image.jpg", "LED tray ceiling, living room", "Plastered tray ceiling with recessed LED strip lighting in a living room", "Feature ceilings", ["feature-ceilings","ceilings-and-coving"]),
+ ("led-tray-ceiling-bay-window", U+"3d421063-image.jpg", "LED tray ceiling with feature pendant", "Recessed LED tray ceiling formed in plasterboard and skimmed smooth", "Feature ceilings", ["feature-ceilings","ceilings-and-coving"]),
+ ("led-coffer-ceiling-bathroom", U+"c72aa150-image.jpg", "LED coffer ceiling, bathroom", "Bathroom ceiling with a perimeter LED lighting recess", "Feature ceilings", ["feature-ceilings"]),
+ ("led-lighting-loft-bedroom", U+"06c8c81c-image.jpg", "LED lighting detail, loft bedroom", "Loft bedroom with a plastered recess for LED strip lighting", "Feature ceilings", ["feature-ceilings","dry-lining"]),
+ ("rendered-parapet-wall", U+"fb03a651-image.jpg", "Rendered parapet wall", "Sand and cement rendered parapet wall with lead flashing", "Rendering", ["rendering"]),
+ ("rear-extension-plastered", U+"26acd935-image.jpg", "Rear extension plastered and decorated", "Rear extension with walls and ceiling plastered and painted", "Plastering", ["plastering"]),
+ ("open-plan-replaster", U+"37f09673-image.jpg", "Full replaster, open plan living room", "Open plan living room with walls and ceilings freshly skimmed", "Plastering", ["plastering","ceilings-and-coving"]),
+ ("through-lounge-skimmed", U+"8e1e8e61-image.jpg", "Walls and ceilings skimmed, through lounge", "Through lounge with new skim to walls, ceiling and window reveals", "Plastering", ["plastering"]),
+ ("lounge-replaster-fireplace", U+"bb55c32e-image.jpg", "Lounge replastered around fireplace", "Lounge walls and ceiling newly plastered around a fireplace", "Plastering", ["plastering"]),
+ ("new-build-open-plan", U+"9f8f4353-image.jpg", "New build open plan kitchen", "New build open plan kitchen with walls and ceilings plastered", "Plastering", ["plastering","dry-lining"]),
+ ("new-build-room-mist-coat", U+"3947f26c-image.jpg", "New build room, plastered and mist coated", "Newly plastered room with sharp window reveals", "Plastering", ["plastering"]),
+ ("loft-room-skimmed", U+"1e5b8a4c-image.jpg", "Loft room skimmed, window reveal", "Loft conversion room skimmed with a crisp window reveal", "Plastering", ["plastering","dry-lining"]),
+ ("bathroom-skimmed", U+"d77712c9-image.jpg", "Bathroom skimmed ready for fitting", "Bathroom walls freshly skimmed around a tall window", "Plastering", ["plastering"]),
+ ("hallway-skimmed", U+"b1dcc56f-image.jpg", "Hallway walls and ceiling skimmed", "Long hallway with newly skimmed walls and ceiling", "Plastering", ["plastering","ceilings-and-coving"]),
+ ("lounge-fireplace-end", U+"ed76d733-image.jpg", "Lounge walls drying out", "Freshly plastered lounge walls and ceiling drying out", "Plastering", ["plastering"]),
+ ("insulated-stud-wall-loft", U+"5a4a5b41-image.jpg", "Insulated stud wall, loft conversion", "Timber stud wall packed with insulation in a loft conversion", "Dry lining", ["dry-lining"]),
+ ("plasterboarding-loft", U+"8e402243-image.jpg", "Plasterboarding and insulation, loft conversion", "Plasterboard fixed to walls with insulated ceiling in a loft conversion", "Dry lining", ["dry-lining"]),
+ ("walls-prepared-before-skim", U+"7a7e5dce-image.jpg", "Chases filled and walls prepared", "Walls with filled cable chases prepared before skimming", "Plastering", ["plastering"]),
+ ("ceiling-skimmed-walls-prepared", U+"74ba7944-image.jpg", "Ceiling skimmed, walls next", "New ceiling skimmed with walls prepared for plastering", "Plastering", ["ceilings-and-coving"]),
+ ("ceiling-repair-underway", U+"dcf0c808-image.jpg", "Ceiling repairs underway", "Ceiling patch repairs in progress during a renovation", "Ceilings", ["ceilings-and-coving"]),
+ ("damp-hallway-before", U+"1ce15fe9-image.jpg", "Damp damaged hallway, before repair", "Hallway wall with flaking paint and blown plaster caused by damp", "Damp", ["damp-proofing"]),
+]
+PHIL_PHOTO = U+"bbb0cfa4-image.jpg"
