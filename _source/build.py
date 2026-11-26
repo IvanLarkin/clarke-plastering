@@ -79,7 +79,7 @@ def business_schema():
           {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00"}],
       "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Plastering and rendering services",
           "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": canon(s["slug"])}} for s in SERVICES]},
-      "knowsAbout": ["LED feature ceilings", "Tray ceilings", "Plastering", "Skimming", "Rendering", "Monocouche render", "Silicone render", "K Rend", "Damp proofing", "Lime plaster", "Dry lining", "Coving"],
+      "knowsAbout": ["Plastering", "Skimming", "LED feature ceilings", "Skimming", "Rendering", "Monocouche render", "Silicone render", "K Rend", "Damp proofing", "Lime plaster", "Dry lining", "Coving"],
     }
 
 def crumbs(items):
@@ -218,11 +218,11 @@ home_faqs = [
  ("How soon can you start?", "It depends on the time of year, but we always give you an honest start date when we quote. Call Phil on 07747 841811 to check availability."),
 ]
 areas_inline = ", ".join(f'<a href="{link(a["slug"])}">{a["town"]}</a>' for a in AREAS)
-home = f'''<section class="hero photo" style="--bg:url('{asset("images/led-tray-ceiling-living-room.jpg")}')"><div class="wrap hero-in">
+home = f'''<section class="hero photo" style="--bg:url('{asset("images/rear-extension-plastered.jpg")}')"><div class="wrap hero-in">
 <div class="hero-copy">
 <p class="eyebrow">{icon("pin","ic sm")} Angmering &middot; Rustington &middot; Worthing &middot; Littlehampton</p>
 <h1>Plasterers in Angmering &amp; West Sussex</h1>
-<p class="lead">Plastering, rendering, monocouche, damp proofing and <strong>LED feature ceilings</strong> by a family firm with <strong>40 years' experience</strong>. Local, reliable, fully insured and proud of every finish.</p>
+<p class="lead">Skimming, plastering and rendering by a family firm with <strong>40 years' experience</strong>. Smooth walls and ceilings, crisp corners and a clean, tidy job. Local, reliable and fully insured.</p>
 <div class="hero-btns"><a class="btn btn-primary" href="tel:{TEL}">{icon("phone","ic sm")} Call {PHONE}</a><a class="btn btn-outline" href="{link('contact')}">Get a free quote</a></div>
 <ul class="ticks">{"".join(f'<li>{icon("check","ic sm")} {t}</li>' for t in ["Free, fixed written quotes","Speak directly to Phil","Clean, tidy and on time"])}</ul>
 </div>
@@ -239,16 +239,6 @@ home = f'''<section class="hero photo" style="--bg:url('{asset("images/led-tray-
 <p>Everything from a single ceiling repair to rendering a whole house. One firm, one point of contact, one standard of finish.</p></div>
 {svc_cards()}
 </div></section>
-<section class="sec feature-band"><div class="wrap split">
-<div>
-<p class="eyebrow">Our speciality</p>
-<h2>Feature ceilings with hidden LED lighting</h2>
-<p>Tray ceilings, coffer ceilings and lighting recesses that bathe a room in soft light. LED light shows every flaw, so these ceilings need a plasterer who works to a perfect finish. That is exactly what we do.</p>
-<ul class="list">{"".join(f'<li>{icon("check","ic sm")} {t}</li>' for t in ["Living rooms, kitchens and extensions","Bathrooms in moisture resistant board","Loft conversions and sloping ceilings"])}</ul>
-<a class="btn btn-primary" href="{link('feature-ceilings')}">See feature ceilings</a>
-</div>
-<div class="feature-pics">{photo(GBY["led-tray-ceiling-bay-window"],"ph-card big")}{photo(GBY["led-coffer-ceiling-bathroom"],"ph-card")}{photo(GBY["led-lighting-loft-bedroom"],"ph-card")}</div>
-</div></section>
 <section class="sec alt"><div class="wrap split">
 <div>
 <p class="eyebrow">Why choose PD Clarke</p>
@@ -260,7 +250,7 @@ home = f'''<section class="hero photo" style="--bg:url('{asset("images/led-tray-
 </div>
 <div class="stat-panel">
 <div class="stat"><b>40+</b><span>years in the trade</span></div>
-<div class="stat"><b>LED</b><span>feature ceiling specialists</span></div>
+<div class="stat"><b>Fully</b><span>insured</span></div>
 <div class="stat"><b>100%</b><span>family run</span></div>
 <div class="stat"><b>Free</b><span>quotes and advice</span></div>
 </div>
@@ -275,8 +265,8 @@ home = f'''<section class="hero photo" style="--bg:url('{asset("images/led-tray-
 </ol>
 </div></section>
 <section class="sec alt"><div class="wrap">
-<div class="sec-head"><p class="eyebrow">Our work</p><h2>Recent projects</h2><p>A selection of recent plastering, rendering and feature ceiling work.</p></div>
-{photo_grid([GBY[k] for k in ["rear-extension-plastered","rendered-parapet-wall","open-plan-replaster","new-build-open-plan","loft-room-skimmed","hallway-skimmed"]])}
+<div class="sec-head"><p class="eyebrow">Our work</p><h2>Recent projects</h2><p>A selection of recent skimming, plastering and rendering work.</p></div>
+{photo_grid([GBY[k] for k in ["open-plan-replaster","through-lounge-skimmed","new-build-open-plan","loft-room-skimmed","rendered-parapet-wall","led-tray-ceiling-living-room"]])}
 <p class="center"><a class="btn btn-outline" href="{link('gallery')}">View the full gallery</a></p>
 </div></section>
 <section class="sec"><div class="wrap narrow">
@@ -289,7 +279,7 @@ home = f'''<section class="hero photo" style="--bg:url('{asset("images/led-tray-
 {cta_band()}
 '''
 page("index", "Plasterers Angmering | Plastering, Rendering & Damp Proofing West Sussex | PD Clarke",
-     "PD Clarke, family plasterers in Angmering with 40 years' experience. Plastering, rendering, monocouche, damp proofing and LED feature ceilings across Worthing, Rustington and West Sussex. Free quotes.",
+     "PD Clarke, family plasterers in Angmering with 40 years' experience. Skimming, plastering, rendering and damp proofing across Worthing, Rustington and West Sussex. Free quotes.",
      "", [business_schema(), faq_schema(home_faqs), {"@context":"https://schema.org","@type":"WebSite","name":BRAND,"url":SITE+"/"}], home, "home")
 
 # ---------------- SERVICES HUB ----------------
@@ -381,15 +371,15 @@ for g in GALLERY:
     if g[4] not in cats: cats.append(g[4])
 filt = '<div class="filters" role="group" aria-label="Filter photos"><button class="on" data-f="all">All work</button>' + "".join(f'<button data-f="{c}">{c}</button>' for c in cats) + '</div>'
 gal = f'''{breadcrumb_html([("Home",""),("Gallery","gallery")])}
-<section class="page-hero"><div class="wrap"><h1>Our Work</h1><p class="lead">Feature ceilings, plastering, rendering and dry lining by PD Clarke. Tap any photo to see it larger.</p></div></section>
+<section class="page-hero"><div class="wrap"><h1>Our Work</h1><p class="lead">Skimming, plastering, rendering and ceiling work by PD Clarke. Tap any photo to see it larger.</p></div></section>
 <section class="sec"><div class="wrap">
 {filt}
 {photo_grid(GALLERY)}
 <script>document.querySelectorAll('.filters button').forEach(function(b){{b.onclick=function(){{document.querySelectorAll('.filters button').forEach(function(x){{x.classList.remove('on')}});b.classList.add('on');var f=b.dataset.f;document.querySelectorAll('.pgrid figure').forEach(function(fg){{fg.style.display=(f==='all'||fg.dataset.cat===f)?'':'none'}});}}}});</script>
 </div></section>
 {cta_band("Like what you see?")}'''
-page("gallery", "Gallery | LED Feature Ceilings, Plastering & Rendering | PD Clarke",
-     "Photos of LED feature ceilings, plastering, rendering and dry lining work by PD Clarke, family plasterers based in Angmering, West Sussex.",
+page("gallery", "Gallery | Plastering, Skimming & Rendering Work | PD Clarke",
+     "Photos of skimming, plastering, rendering and ceiling work by PD Clarke, family plasterers based in Angmering, West Sussex.",
      "gallery", [crumbs([("Home",""),("Gallery","gallery")])], gal, "gallery")
 
 # ---------------- ABOUT ----------------
