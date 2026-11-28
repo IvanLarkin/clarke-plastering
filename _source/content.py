@@ -298,9 +298,8 @@ ALSO = ["Climping", "Yapton", "Barnham", "Walberton", "Lancing", "Shoreham by Se
 # Gallery: (file slug, upload path, caption, alt text, category, services it suits)
 U = "/mnt/user-data/uploads/"
 GALLERY = [
- ("rendered-parapet-wall", U+"fb03a651-image.jpg", "Rendered parapet wall", "Sand and cement rendered parapet wall with lead flashing", "Rendering", ["rendering"]),
- ("rear-extension-plastered", U+"26acd935-image.jpg", "Rear extension plastered and decorated", "Rear extension with walls and ceiling plastered and painted", "Plastering", ["plastering"]),
  ("open-plan-replaster", U+"37f09673-image.jpg", "Full replaster, open plan living room", "Open plan living room with walls and ceilings freshly skimmed", "Plastering", ["plastering","ceilings-and-coving"]),
+ ("rear-extension-plastered", U+"26acd935-image.jpg", "Rear extension plastered and decorated", "Rear extension with walls and ceiling plastered and painted", "Plastering", ["plastering"]),
  ("through-lounge-skimmed", U+"8e1e8e61-image.jpg", "Walls and ceilings skimmed, through lounge", "Through lounge with new skim to walls, ceiling and window reveals", "Plastering", ["plastering"]),
  ("lounge-replaster-fireplace", U+"bb55c32e-image.jpg", "Lounge replastered around fireplace", "Lounge walls and ceiling newly plastered around a fireplace", "Plastering", ["plastering"]),
  ("new-build-open-plan", U+"9f8f4353-image.jpg", "New build open plan kitchen", "New build open plan kitchen with walls and ceilings plastered", "Plastering", ["plastering","dry-lining"]),
@@ -308,6 +307,7 @@ GALLERY = [
  ("loft-room-skimmed", U+"1e5b8a4c-image.jpg", "Loft room skimmed, window reveal", "Loft conversion room skimmed with a crisp window reveal", "Plastering", ["plastering","dry-lining"]),
  ("bathroom-skimmed", U+"d77712c9-image.jpg", "Bathroom skimmed ready for fitting", "Bathroom walls freshly skimmed around a tall window", "Plastering", ["plastering"]),
  ("hallway-skimmed", U+"b1dcc56f-image.jpg", "Hallway walls and ceiling skimmed", "Long hallway with newly skimmed walls and ceiling", "Plastering", ["plastering","ceilings-and-coving"]),
+ ("rendered-parapet-wall", U+"fb03a651-image.jpg", "Rendered parapet wall", "Sand and cement rendered parapet wall with lead flashing", "Rendering", ["rendering"]),
  ("lounge-fireplace-end", U+"ed76d733-image.jpg", "Lounge walls drying out", "Freshly plastered lounge walls and ceiling drying out", "Plastering", ["plastering"]),
  ("led-tray-ceiling-living-room", U+"fcbd8657-image.jpg", "LED tray ceiling, living room", "Plastered tray ceiling with recessed LED strip lighting in a living room", "Feature ceilings", ["feature-ceilings","ceilings-and-coving"]),
  ("led-tray-ceiling-bay-window", U+"3d421063-image.jpg", "LED tray ceiling with feature pendant", "Recessed LED tray ceiling formed in plasterboard and skimmed smooth", "Feature ceilings", ["feature-ceilings","ceilings-and-coving"]),
